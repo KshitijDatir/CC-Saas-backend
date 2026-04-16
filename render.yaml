@@ -1,6 +1,7 @@
 services:
   - type: web
     name: cc-saas-backend
+    plan: free
     runtime: python
     buildCommand: "pip install -r requirements.txt && python setup_nlp.py"
     startCommand: "uvicorn main:app --host 0.0.0.0 --port $PORT"
