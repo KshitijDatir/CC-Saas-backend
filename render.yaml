@@ -1,0 +1,13 @@
+services:
+  - type: web
+    name: cc-saas-backend
+    runtime: python
+    buildCommand: "pip install -r requirements.txt && python setup_nlp.py"
+    startCommand: "uvicorn main:app --host 0.0.0.0 --port $PORT"
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.11.0 # Or use latest
+      - key: FASTROUTER_BASE_URL
+        value: https://go.fastrouter.ai/api/v1
+      - key: FASTROUTER_API_KEY
+        sync: false # Set this in the Render dashboard manually
